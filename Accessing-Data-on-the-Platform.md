@@ -133,7 +133,7 @@ timedf.show()
 
 ## Merging Datasets
 
-Use the code below to merge different slices of the same dataset.  Please note that different slices might contain different number of columns.  The merged data frame should mark a newly joined column as missing value.
+Use the code below to merge different slices of the same dataset.  Please note that different slices might contain different number of columns.  The merged data frame should fill a newly joined column with "missing value".
 
 ```python
 #Python
