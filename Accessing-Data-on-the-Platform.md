@@ -12,7 +12,7 @@ The minimal parameters needed to access data are dataset id and ims org.
 ```python
 from data_access_sdk_python.reader import DataSetReader
 reader = DataSetReader()
-df = reader.load(data_set_id="<dataset id>", ims_org="<ims org id>",batch_id="<batch id>")
+df = reader.load(data_set_id="<dataset id>", ims_org="<ims org id>")
 df.head()
 ```
 
@@ -21,7 +21,7 @@ library(reticulate)
 use_python("/usr/local/bin/python3")
 psdk <- import("data_access_sdk_python")
 reader <- psdk$reader$DataSetReader()
-df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>",batch_id="<batch id>")
+df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>")
 df
 ```
 
@@ -33,7 +33,7 @@ pd.describe()
 ```scala
 import com.adobe.platform.dataset.DataSetOptions
 
-var dataFrame = spark.read.format("com.adobe.platform.dataset").option(DataSetOptions.orgId, "<ims org id>").option(DataSetOptions.batchId, "<batch id>").load("<dataset id>")
+val dataFrame = spark.read.format("com.adobe.platform.dataset").option(DataSetOptions.orgId, "<ims org id>").option(DataSetOptions.batchId, "<batch id>").load("<dataset id>")
 dataFrame.printSchema()
 dataFrame.show()
 ```
@@ -41,7 +41,7 @@ dataFrame.show()
 
 Pyspark and Scala kernels read and processed dataset through a multi node cluster.  The code above will read the whole dataset for both kernels.  Python and R kernels are single node and cannot handle the size of some datasets.  Since our platform datasets are broken into batches, Python and R, by default, will *ONLY* read the first batch of the dataset.
 
-## Batch reading
+## Batch Reading
 
 Pagination parameters `start` and `limit` are provided for Python and R to iterated through the entire dataset. `start` refers to the index of the batch and the default value is `0`.  `limit` refers to how many batches will be read after the starting batch.
 
@@ -60,3 +60,46 @@ To read a specific batch, `batch_id` parameter is provided for all kernels.
 df = reader.load(data_set_id="<dataset id>", ims_org="<ims org id>",batch_id="<batch id>")
 ```
 
+```R
+df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>",batch_id="<batch id>")
+```
+
+```pyspark
+pd = spark.read.format("com.adobe.platform.dataset").option('orgId', "<ims org id>").option(‘batchId’, "<batch id>").load("<dataset id>")
+```
+
+```scala
+val dataFrame = spark.read.format("com.adobe.platform.dataset").option(DataSetOptions.orgId, "<ims org id>").option(DataSetOptions.batchId, "<batch id>").load("<dataset id>")
+```
+
+## Experience Event Dataset for Python and R
+
+For Experience Event datasets, users are encouraged to filter dataset by timestamps instead of batches.  For Python and R, if date options are specified, all batches are considered and `limit` and `start` will be ignored.
+
+```python
+from datetime import date
+df = reader.load(ata_set_id="<dataset id>", ims_org="<ims org id>", date_after=date(<YEAR>,<MONTH>,<DAY>), date_before=date(<YEAR>,<MONTH>,<DAY>))
+```
+
+```R
+datetime <- import("datetime", convert = FALSE)
+df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>", date_after=datetime$date(<YEAR>L,<MONTH>L,<DAY>L), date_before=datetime$date(<YEAR>L,<MONTH>L,<DAY>L))
+```
+
+The `date_after` and `date_before` parameters are exclusive.  For example, to filter for data on Jan 14, 2019, use the following for Python `date_after=datetime$date(2019,1,13), date_before=datetime$date(2019,1,15)`.  Also note that for R, please add "L" to every interger.  For example `date_after=datetime$date(2019L,1L,13L), date_before=datetime$date(2019L,1L,15L)`
+
+## Experience Event for Pyspark
+
+To filter Experience Event datasets in Pyspark or scala plese use `spark.sql`
+
+```pyspark
+pd.createOrReplaceTempView("ExperienceEvent")
+timepd = spark.sql("SELECT * FROM event WHERE timestamp > CAST('2019-01-14 00:00:00.0' AS TIMESTAMP) AND timestamp < CAST('2019-01-15 00:00:00.0' AS TIMESTAMP)")
+timepd.show()
+```
+
+```pyspark
+dataFrame.createOrReplaceTempView("ExperienceEvent")
+val timedf = spark.sql("SELECT * FROM event WHERE timestamp > CAST('2019-01-14 00:00:00.0' AS TIMESTAMP) AND timestamp < CAST('2019-01-15 00:00:00.0' AS TIMESTAMP)")
+val timedf.show()
+```
