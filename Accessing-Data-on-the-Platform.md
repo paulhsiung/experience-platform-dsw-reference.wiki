@@ -1,11 +1,12 @@
+# Accessing Adobe Experience Platform Data in Adobe Data Science Workspace
 
+The following set of code snippets illustrate how to access data on the platform using one of the supported kernels. You may access data from JupyterLab or custom recipe code.
 
+You can auto-generate the code for a basic read operation by clicking 'Explore Data in Notebook' in the Jupyter Notebooks environment in the kernel of your choice.
 
-# Access Data on platform
+![](http://here.png)
 
-The following set of snippets illustrate how to access data on the platform using one of the supported kernels. You may access Data from JupyterLab or custom recipe code.
-
-## Basic
+## Basics
 
 The minimal parameters needed to access data are dataset id and ims org.
 
@@ -43,11 +44,11 @@ dataFrame.show()
 ```
 
 
-Pyspark and Scala kernels read and process datasets through a multi-node cluster.  The code above will read the entire dataset for both kernels.  Python and R kernels are single-node and cannot handle the size of some datasets. Since our platform datasets are broken into batches, Python and R, by default, will *ONLY* read the first batch of the dataset when no batch is specified.
+Pyspark and Scala kernels read and process datasets through a multi-node cluster. The code above will read the entire dataset for both kernels. Python and R kernels are single-node and cannot handle the size of some datasets. Since our platform datasets are broken into batches, Python and R, by default, will *ONLY* read the first batch of the dataset when no batch is specified.
 
 ## Reading Batches
 
-Pagination parameters `start` and `limit` are provided for Python and R to iterate through the entire dataset. `start` refers to the index of the batch and the default value is `0`.  `limit` refers to how many batches will be read after the starting batch.
+Pagination parameters `start` and `limit` are provided for Python and R to iterate through the entire dataset. `start` refers to the index of the batch and the default value is `0`. `limit` refers to how many batches will be read after the starting batch.
 
 ```python
 #Python
@@ -83,7 +84,7 @@ val dataFrame = spark.read.format("com.adobe.platform.dataset").option(DataSetOp
 
 ## Experience Event Datasets for Python and R
 
-For Experience Event datasets, users are encouraged to filter by time range. If the time range options are specified, all batches are considered and `limit` and `start` will be ignored.  `batch_id` is optional and provides further filter in the time range.  However, the specified batch needs to have data in the time range.  All timestamps are in UTC.
+For Experience Event datasets (e.g. datasets from Adobe Analytics), users are encouraged to filter by time range. If the time range options are specified, all batches are considered and `limit` and `start` will be ignored. `batch_id` is optional and provides further filtering within the time range. However, the specified batch needs to have data in the time range. All timestamps are in UTC.
 
 ```python
 #Python
@@ -101,13 +102,13 @@ df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>",
                   date_after=datetime$date(<YEAR>L,<MONTH>L,<DAY>L), date_before=datetime$date(<YEAR>L,<MONTH>L,<DAY>L))
 ```
 
-The `date_after` and `date_before` parameters are exclusive.  For example, to filter for data on Jan 14, 2019, use the following for Python
+The `date_after` and `date_before` parameters are exclusive. For example, to filter for data on Jan 14, 2019, use the following for Python
 ```python
 #Python
 date_after=date(2019,1,13), date_before=date(2019,1,15)
 ```
 
-Also note that for R, please add "L" to every integer.  For example
+Also note that for R, please add "L" to every integer. For example
 ```R
 #R
 date_after=datetime$date(2019L,1L,13L), date_before=datetime$date(2019L,1L,15L)
@@ -133,7 +134,7 @@ timedf.show()
 
 ## Merging Data
 
-Use the code below to merge different slices of the same dataset.  Please note that different slices might contain different number of columns.  The merged data frame should fill a newly joined column with "missing value".
+Use the code below to merge different slices of the same dataset. Please note that different slices might contain different number of columns. The merged data frame should fill a newly joined column with "missing value".
 
 ```python
 #Python
