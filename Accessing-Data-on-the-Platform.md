@@ -131,7 +131,7 @@ val timedf = spark.sql("SELECT * FROM event WHERE timestamp > CAST('2019-01-14 0
 timedf.show()
 ```
 
-## Merging Datasets
+## Merging Data
 
 Use the code below to merge different slices of the same dataset.  Please note that different slices might contain different number of columns.  The merged data frame should fill a newly joined column with "missing value".
 
