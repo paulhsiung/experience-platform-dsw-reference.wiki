@@ -83,7 +83,7 @@ val dataFrame = spark.read.format("com.adobe.platform.dataset").option(DataSetOp
 
 ## Experience Event Datasets for Python and R
 
-For Experience Event datasets, users are encouraged to filter by time range. If the time range options are specified, all batches are considered and `limit` and `start` will be ignored.  `batch_id` is optional and provides further filter in the time range.  However the specified batch needs to have data in the time range.
+For Experience Event datasets, users are encouraged to filter by time range. If the time range options are specified, all batches are considered and `limit` and `start` will be ignored.  `batch_id` is optional and provides further filter in the time range.  However the specified batch needs to have data in the time range.  All timestamps are in UTC.
 
 ```python
 #Python
@@ -128,5 +128,5 @@ timepd.show()
 //Spark
 dataFrame.createOrReplaceTempView("ExperienceEvent")
 val timedf = spark.sql("SELECT * FROM event WHERE timestamp > CAST('2019-01-14 00:00:00.0' AS TIMESTAMP) AND timestamp < CAST('2019-01-15 00:00:00.0' AS TIMESTAMP)")
-val timedf.show()
+timedf.show()
 ```
