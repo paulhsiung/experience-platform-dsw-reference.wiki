@@ -43,9 +43,9 @@ dataFrame.show()
 ```
 
 
-Pyspark and Scala kernels read and process datasets through a multi node cluster.  The code above will read the whole dataset for both kernels.  Python and R kernels are single node and cannot handle the size of some datasets.  Since our platform datasets are broken into batches, Python and R, by default, will *ONLY* read the first batch of the dataset.
+Pyspark and Scala kernels read and process datasets through a multi-node cluster.  The code above will read the entire dataset for both kernels.  Python and R kernels are single-node and cannot handle the size of some datasets. Since our platform datasets are broken into batches, Python and R, by default, will *ONLY* read the first batch of the dataset when no batch is specified. 
 
-## Batch Reading
+## Reading Batches
 
 Pagination parameters `start` and `limit` are provided for Python and R to iterated through the entire dataset. `start` refers to the index of the batch and the default value is `0`.  `limit` refers to how many batches will be read after the starting batch.
 
