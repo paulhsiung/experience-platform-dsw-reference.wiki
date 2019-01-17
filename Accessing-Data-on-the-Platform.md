@@ -3,7 +3,7 @@
 
 # Access Data on platform
 
-The following set of snippets illustrates how to access data on the platform using one of the supported kernels. You may access Data from JupyterLab or custom recipe code.
+The following set of snippets illustrate how to access data on the platform using one of the supported kernels. You may access Data from JupyterLab or custom recipe code.
 
 ## Basic
 
@@ -43,7 +43,7 @@ dataFrame.show()
 ```
 
 
-Pyspark and Scala kernels read and processed dataset through a multi node cluster.  The code above will read the whole dataset for both kernels.  Python and R kernels are single node and cannot handle the size of some datasets.  Since our platform datasets are broken into batches, Python and R, by default, will *ONLY* read the first batch of the dataset.
+Pyspark and Scala kernels read and process datasets through a multi node cluster.  The code above will read the whole dataset for both kernels.  Python and R kernels are single node and cannot handle the size of some datasets.  Since our platform datasets are broken into batches, Python and R, by default, will *ONLY* read the first batch of the dataset.
 
 ## Batch Reading
 
