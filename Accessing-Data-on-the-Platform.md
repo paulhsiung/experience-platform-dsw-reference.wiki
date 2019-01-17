@@ -83,7 +83,7 @@ val dataFrame = spark.read.format("com.adobe.platform.dataset").option(DataSetOp
 
 ## Experience Event Datasets for Python and R
 
-For Experience Event datasets, users are encouraged to filter dataset by timestamps instead of batches.  For Python and R, if date options are specified, all batches are considered and `limit` and `start` will be ignored.
+For Experience Event datasets, users are encouraged to filter by timestamps instead of batches. If date options are specified, all batches are considered and `limit` and `start` will be ignored.
 
 ```python
 #Python
