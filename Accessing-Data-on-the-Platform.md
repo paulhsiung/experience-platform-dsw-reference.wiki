@@ -43,7 +43,7 @@ dataFrame.show()
 ```
 
 
-Pyspark and Scala kernels read and process datasets through a multi-node cluster.  The code above will read the entire dataset for both kernels.  Python and R kernels are single-node and cannot handle the size of some datasets. Since our platform datasets are broken into batches, Python and R, by default, will *ONLY* read the first batch of the dataset when no batch is specified. 
+Pyspark and Scala kernels read and process datasets through a multi-node cluster.  The code above will read the entire dataset for both kernels.  Python and R kernels are single-node and cannot handle the size of some datasets. Since our platform datasets are broken into batches, Python and R, by default, will *ONLY* read the first batch of the dataset when no batch is specified.
 
 ## Reading Batches
 
@@ -63,12 +63,12 @@ To read a specific batch, `batch_id` parameter is provided for all kernels.
 
 ```python
 #Python
-df = reader.load(data_set_id="<dataset id>", ims_org="<ims org id>",batch_id="<batch id>")
+df = reader.load(data_set_id="<dataset id>", ims_org="<ims org id>", batch_id="<batch id>")
 ```
 
 ```R
 #R
-df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>",batch_id="<batch id>")
+df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>", batch_id="<batch id>")
 ```
 
 ```pyspark
@@ -83,18 +83,18 @@ val dataFrame = spark.read.format("com.adobe.platform.dataset").option(DataSetOp
 
 ## Experience Event Datasets for Python and R
 
-For Experience Event datasets, users are encouraged to filter by timestamps instead of batches. If date options are specified, all batches are considered and `limit` and `start` will be ignored.
+For Experience Event datasets, users are encouraged to filter by time range. If the time range options are specified, all batches are considered and `limit` and `start` will be ignored.  `batch_id` is optional and provides further filter in the time range.  However the specified batch needs to have data in the time range.
 
 ```python
 #Python
 from datetime import date
-df = reader.load(ata_set_id="<dataset id>", ims_org="<ims org id>", date_after=date(<YEAR>,<MONTH>,<DAY>), date_before=date(<YEAR>,<MONTH>,<DAY>))
+df = reader.load(ata_set_id="<dataset id>", ims_org="<ims org id>", batch_id="<batch id>", date_after=date(<YEAR>,<MONTH>,<DAY>), date_before=date(<YEAR>,<MONTH>,<DAY>))
 ```
 
 ```R
 #R
 datetime <- import("datetime", convert = FALSE)
-df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>", date_after=datetime$date(<YEAR>L,<MONTH>L,<DAY>L), date_before=datetime$date(<YEAR>L,<MONTH>L,<DAY>L))
+df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>", batch_id="<batch id>", date_after=datetime$date(<YEAR>L,<MONTH>L,<DAY>L), date_before=datetime$date(<YEAR>L,<MONTH>L,<DAY>L))
 ```
 
 The `date_after` and `date_before` parameters are exclusive.  For example, to filter for data on Jan 14, 2019, use the following for Python
@@ -109,7 +109,7 @@ Also note that for R, please add "L" to every interger.  For example
 date_after=datetime$date(2019L,1L,13L), date_before=datetime$date(2019L,1L,15L)
 ```
 
-## Experience Event for Pyspark
+## Experience Event for Pyspark and Spark
 
 To filter Experience Event datasets in Pyspark or scala plese use `spark.sql`
 
