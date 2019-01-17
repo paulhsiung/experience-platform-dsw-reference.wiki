@@ -57,7 +57,6 @@ df = reader.load(data_set_id="<dataset id>", ims_org="<ims org id>", start=0, li
 ```R
 #R
 df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>",start=0, limit=20)
-df
 ```
 
 To read a specific batch, `batch_id` parameter is provided for all kernels.
