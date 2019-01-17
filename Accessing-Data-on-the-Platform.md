@@ -101,7 +101,7 @@ df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>", date_after
 The `date_after` and `date_before` parameters are exclusive.  For example, to filter for data on Jan 14, 2019, use the following for Python
 ```python
 #Python
-date_after=datetime$date(2019,1,13), date_before=datetime$date(2019,1,15)
+date_after=date(2019,1,13), date_before=date(2019,1,15)
 ```
 
 Also note that for R, please add "L" to every interger.  For example
