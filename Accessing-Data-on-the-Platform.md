@@ -47,7 +47,7 @@ Pyspark and Scala kernels read and process datasets through a multi-node cluster
 
 ## Reading Batches
 
-Pagination parameters `start` and `limit` are provided for Python and R to iterated through the entire dataset. `start` refers to the index of the batch and the default value is `0`.  `limit` refers to how many batches will be read after the starting batch.
+Pagination parameters `start` and `limit` are provided for Python and R to iterate through the entire dataset. `start` refers to the index of the batch and the default value is `0`.  `limit` refers to how many batches will be read after the starting batch.
 
 ```python
 #Python
