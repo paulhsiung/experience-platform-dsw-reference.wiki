@@ -88,13 +88,17 @@ For Experience Event datasets, users are encouraged to filter by time range. If 
 ```python
 #Python
 from datetime import date
-df = reader.load(ata_set_id="<dataset id>", ims_org="<ims org id>", batch_id="<batch id>", date_after=date(<YEAR>,<MONTH>,<DAY>), date_before=date(<YEAR>,<MONTH>,<DAY>))
+df = reader.load(ata_set_id="<dataset id>", ims_org="<ims org id>",\
+     batch_id="<batch id>",\
+     date_after=date(<YEAR>,<MONTH>,<DAY>), date_before=date(<YEAR>,<MONTH>,<DAY>))
 ```
 
 ```R
 #R
 datetime <- import("datetime", convert = FALSE)
-df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>", batch_id="<batch id>", date_after=datetime$date(<YEAR>L,<MONTH>L,<DAY>L), date_before=datetime$date(<YEAR>L,<MONTH>L,<DAY>L))
+df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>",
+                  batch_id="<batch id>",
+                  date_after=datetime$date(<YEAR>L,<MONTH>L,<DAY>L), date_before=datetime$date(<YEAR>L,<MONTH>L,<DAY>L))
 ```
 
 The `date_after` and `date_before` parameters are exclusive.  For example, to filter for data on Jan 14, 2019, use the following for Python
