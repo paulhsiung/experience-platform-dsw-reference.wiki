@@ -76,19 +76,19 @@ df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>", batch_id="
 pd = spark.read.format("com.adobe.platform.dataset").option('orgId', "<ims org id>").option(‘batchId’, "<batch id>").load("<dataset id>")
 ```
 
-```scala
+```Scala
 //Spark
 val dataFrame = spark.read.format("com.adobe.platform.dataset").option(DataSetOptions.orgId, "<ims org id>").option(DataSetOptions.batchId, "<batch id>").load("<dataset id>")
 ```
 
 ## Experience Event Datasets for Python and R
 
-For Experience Event datasets, users are encouraged to filter by time range. If the time range options are specified, all batches are considered and `limit` and `start` will be ignored.  `batch_id` is optional and provides further filter in the time range.  However the specified batch needs to have data in the time range.  All timestamps are in UTC.
+For Experience Event datasets, users are encouraged to filter by time range. If the time range options are specified, all batches are considered and `limit` and `start` will be ignored.  `batch_id` is optional and provides further filter in the time range.  However, the specified batch needs to have data in the time range.  All timestamps are in UTC.
 
 ```python
 #Python
 from datetime import date
-df = reader.load(ata_set_id="<dataset id>", ims_org="<ims org id>",\
+df = reader.load(data_set_id="<dataset id>", ims_org="<ims org id>",\
      batch_id="<batch id>",\
      date_after=date(<YEAR>,<MONTH>,<DAY>), date_before=date(<YEAR>,<MONTH>,<DAY>))
 ```
@@ -107,7 +107,7 @@ The `date_after` and `date_before` parameters are exclusive.  For example, to fi
 date_after=date(2019,1,13), date_before=date(2019,1,15)
 ```
 
-Also note that for R, please add "L" to every interger.  For example
+Also note that for R, please add "L" to every integer.  For example
 ```R
 #R
 date_after=datetime$date(2019L,1L,13L), date_before=datetime$date(2019L,1L,15L)
@@ -115,7 +115,7 @@ date_after=datetime$date(2019L,1L,13L), date_before=datetime$date(2019L,1L,15L)
 
 ## Experience Event for Pyspark and Spark
 
-To filter Experience Event datasets in Pyspark or scala plese use `spark.sql`
+To filter Experience Event datasets in Pyspark or Scala please use `spark.sql`
 
 ```pyspark
 #Pyspark
@@ -124,7 +124,7 @@ timepd = spark.sql("SELECT * FROM event WHERE timestamp > CAST('2019-01-14 00:00
 timepd.show()
 ```
 
-```scala
+```Scala
 //Spark
 dataFrame.createOrReplaceTempView("ExperienceEvent")
 val timedf = spark.sql("SELECT * FROM event WHERE timestamp > CAST('2019-01-14 00:00:00.0' AS TIMESTAMP) AND timestamp < CAST('2019-01-15 00:00:00.0' AS TIMESTAMP)")

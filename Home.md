@@ -7,11 +7,11 @@ The homepage aims to provide all the information and help necessary to fully exp
 
 
 ## Important Links ##
-[Frequently Asked Questions](https://github.com/adobe/acp-data-services-dsw-reference/wiki/Frequently-Asked-Questions)
+[Frequently Asked Questions](https://github.com/adobe/experience-platform-dsw-reference/wiki/Frequently-Asked-Questions)
 
-[APIs](http://opensource.adobe.com/acp-data-services-dsw-reference/)
+[APIs](https://www.adobe.io/apis/experienceplatform/home/api-reference.html#!acpdr/swagger-specs/sensei-ml-api.yaml)
 
-[Tutorials](https://www.adobe.io/apis/cloudplatform/dataservices/data-science-workspace/dsw-tutorials.html)
+[Tutorials](https://www.adobe.io/apis/experienceplatform/home/tutorials.html)
 
 [Code Snippets](https://github.com/adobe/acp-data-services-dsw-reference/wiki/Code-Snippets)
 
