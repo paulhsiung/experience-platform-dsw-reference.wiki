@@ -4,7 +4,7 @@ The following set of code snippets illustrate how to access data on the platform
 
 You can auto-generate the code for a basic read operation by clicking 'Explore Data in Notebook' in the Jupyter Notebooks environment in the kernel of your choice.
 
-![](http://here.png)
+![Explore Data](https://github.com/adobe/experience-platform-dsw-reference/blob/master/docs/images/ExploreDataInNotebook.png)
 
 ## Basics
 
