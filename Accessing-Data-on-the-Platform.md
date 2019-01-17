@@ -130,3 +130,19 @@ dataFrame.createOrReplaceTempView("ExperienceEvent")
 val timedf = spark.sql("SELECT * FROM event WHERE timestamp > CAST('2019-01-14 00:00:00.0' AS TIMESTAMP) AND timestamp < CAST('2019-01-15 00:00:00.0' AS TIMESTAMP)")
 timedf.show()
 ```
+
+## Merging Datasets
+
+Use the code below to merge different slices of the same dataset.  Please note that different slices might contain different number of columns.  The merged data frame should mark a newly joined column as missing value.
+
+```python
+#Python
+import pandas as pd
+df = pd.concat([df0,df1], ignore_index=True)
+
+```
+
+```R
+#R
+df = merge(df0,df1,all = TRUE)
+```
