@@ -34,10 +34,10 @@ pd.describe()
 ```
 
 ```scala
-#Spark
+//Spark
 import com.adobe.platform.dataset.DataSetOptions
 
-val dataFrame = spark.read.format("com.adobe.platform.dataset").option(DataSetOptions.orgId, "<ims org id>").option(DataSetOptions.batchId, "<batch id>").load("<dataset id>")
+val dataFrame = spark.read.format("com.adobe.platform.dataset").option(DataSetOptions.orgId, "<ims org id>").load("<dataset id>")
 dataFrame.printSchema()
 dataFrame.show()
 ```
@@ -78,7 +78,7 @@ pd = spark.read.format("com.adobe.platform.dataset").option('orgId', "<ims org i
 ```
 
 ```scala
-#Spark
+//Spark
 val dataFrame = spark.read.format("com.adobe.platform.dataset").option(DataSetOptions.orgId, "<ims org id>").option(DataSetOptions.batchId, "<batch id>").load("<dataset id>")
 ```
 
@@ -98,7 +98,17 @@ datetime <- import("datetime", convert = FALSE)
 df <- reader$load(data_set_id="<dataset id>", ims_org="<ims org id>", date_after=datetime$date(<YEAR>L,<MONTH>L,<DAY>L), date_before=datetime$date(<YEAR>L,<MONTH>L,<DAY>L))
 ```
 
-The `date_after` and `date_before` parameters are exclusive.  For example, to filter for data on Jan 14, 2019, use the following for Python `date_after=datetime$date(2019,1,13), date_before=datetime$date(2019,1,15)`.  Also note that for R, please add "L" to every interger.  For example `date_after=datetime$date(2019L,1L,13L), date_before=datetime$date(2019L,1L,15L)`
+The `date_after` and `date_before` parameters are exclusive.  For example, to filter for data on Jan 14, 2019, use the following for Python
+```python
+#Python
+date_after=datetime$date(2019,1,13), date_before=datetime$date(2019,1,15)
+```
+
+Also note that for R, please add "L" to every interger.  For example
+```R
+#R
+date_after=datetime$date(2019L,1L,13L), date_before=datetime$date(2019L,1L,15L)
+```
 
 ## Experience Event for Pyspark
 
@@ -112,7 +122,7 @@ timepd.show()
 ```
 
 ```scala
-#Spark
+//Spark
 dataFrame.createOrReplaceTempView("ExperienceEvent")
 val timedf = spark.sql("SELECT * FROM event WHERE timestamp > CAST('2019-01-14 00:00:00.0' AS TIMESTAMP) AND timestamp < CAST('2019-01-15 00:00:00.0' AS TIMESTAMP)")
 val timedf.show()
